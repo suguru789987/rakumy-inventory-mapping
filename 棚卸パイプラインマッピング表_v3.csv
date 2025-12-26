@@ -1,0 +1,47 @@
+No,【1】インフォマート棚卸リスト,インフォマートカラム,【2】ラクミーアプリ入力,アプリ画面項目,【3】ラクミー内部テーブル,テーブル名.カラム,確認状況,【4】反映されるラクミー画面,画面指標名,【5】外部連携データ合流,合流テーブル.カラム,合流確認状況
+1,棚卸年月,［棚卸年月］,棚卸月選択,棚卸対象月,棚卸ヘッダ,inventories.date,確認済,経営管理>棚卸,棚卸年月,-,-,-
+2,店舗情報,ラクミーshop_id,店舗選択,対象店舗,棚卸ヘッダ,inventories.shop_id,確認済,経営管理>棚卸,店舗名,-,-,-
+3,-,-,-,-,棚卸ヘッダ,inventories.id,確認済,経営管理>棚卸,棚卸ID,-,-,-
+4,-,-,-,-,棚卸ヘッダ,inventories.total_cost,確認済,経営管理>棚卸/FD分析,棚卸総額,-,-,-
+5,-,-,商品一覧表示,商品名,商品マスタ,shop_items.name,確認済,経営管理>棚卸,商品名,-,-,-
+6,-,-,商品一覧表示,単価,商品マスタ,shop_items.price,確認済,経営管理>棚卸,単価,-,-,-
+7,-,-,商品一覧表示,単位,単位マスタ,units.name,確認済,経営管理>棚卸,単位,-,-,-
+8,-,-,商品一覧表示,棚卸対象,商品マスタ,shop_items.inventory_enabled,確認済,-,-,-,-,-
+9,-,-,商品一覧表示,商品参照,商品マスタ,shop_items.item_id,確認済,-,-,-,-,-
+10,科目コード,［科目コード］461/462,カテゴリタブ,カテゴリ選択,カテゴリマスタ,item_categories.name,確認済,FD分析,カテゴリ名,-,-,-
+11,科目コード,［科目コード］461/462,-,F/D区分判定,カテゴリマスタ,item_categories.target,確認済（値定義要確認）,FD分析,F/D区分,-,-,-
+12,科目名,［科目名］食材/飲料,-,資材判定,商品マスタ,shop_items.nonfood,確認済,FD分析,資材除外,-,-,-
+13,-,-,カテゴリタブ,カテゴリアイコン,カテゴリマスタ,categories.image_url,確認済,-,-,-,-,-
+14,取引先名,［取引先名］,ラベルタブ,仕入先ラベル,ラベルマスタ,data_labels.name,確認済,仕入先分析,仕入先名,-,-,-
+15,-,-,ラベルタブ,棚卸用フラグ,ラベルマスタ,data_labels.use_stock_taking,確認済,-,-,-,-,-
+16,-,-,ラベルタブ,分析用フラグ,ラベルマスタ,data_labels.use_analysis,確認済,FD分析,ラベル別集計,-,-,-
+17,-,-,ラベルタブ,商品-ラベル紐づけ,ラベル紐づけ,data_label_items.shop_item_id,確認済,-,-,-,-,-
+18,-,-,ラベルタブ,ラベルID,ラベル紐づけ,data_label_items.data_label_id,確認済,-,-,-,-,-
+19,-,-,ラベルタブ,仕入先-ラベル紐づけ,ラベル紐づけ,data_label_vendors.shop_vendor_id,確認済,-,-,-,-,-
+20,取引先コード,［取引先コード］,商品一覧表示,仕入先名,仕入先マスタ,shop_vendors.id,確認済,仕入先分析,仕入先,-,-,-
+21,取引先名,［取引先名］,商品一覧表示,仕入先名,インフォマート仕入先,infomart_vendors.name,確認済,仕入先分析,仕入先名,-,-,-
+22,-,-,商品一覧表示,仕入先ID,商品マスタ,shop_items.shop_vendor_id,確認済,-,-,-,-,-
+23,当月棚卸高,［当月棚卸高］,在庫数量入力,数量入力,棚卸明細,inventory_items.num,確認済,経営管理>棚卸,在庫数,-,-,-
+24,-,-,在庫数量入力,単価（自動）,棚卸明細,inventory_items.price,確認済,経営管理>棚卸,単価,-,-,-
+25,-,-,在庫数量入力,商品名（自動）,棚卸明細,inventory_items.name,確認済,経営管理>棚卸,商品名,-,-,-
+26,-,-,在庫数量入力,商品ID（自動）,棚卸明細,inventory_items.item_id,確認済,-,-,-,-,-
+27,-,-,在庫数量入力,棚卸ID（自動）,棚卸明細,inventory_items.inventory_id,確認済,-,-,-,-,-
+28,-,-,-,-,内部演算,inventory_items.num × price,確認済,経営管理>棚卸,棚卸金額,-,-,-
+29,-,-,-,-,内部演算,SUM(num × price),確認済,経営管理>棚卸/FD分析,棚卸総額,-,-,-
+30,-,-,-,-,inventories,total_cost（期首）,確認済,FD分析,期首在庫,infomart_transactions,当月仕入高,確認済
+31,-,-,-,-,inventories,total_cost（期末）,確認済,FD分析,期末在庫,infomart_transactions,当月仕入高,確認済
+32,-,-,-,-,F在庫集計,inventory_items JOIN shop_items（nonfood=0 AND target=F値）,テーブル確認済/値要確認,FD分析,F（フード）在庫,infomart_transactions,フード仕入,確認済
+33,-,-,-,-,D在庫集計,inventory_items JOIN shop_items（nonfood=0 AND target=D値）,テーブル確認済/値要確認,FD分析,D（ドリンク）在庫,infomart_transactions,ドリンク仕入,確認済
+34,-,-,-,-,内部演算,期首+仕入-期末,確認済,FD分析,原価,infomart_transactions.total_tax_excluded,仕入高,確認済
+35,-,-,-,-,内部演算,原価÷売上×100,確認済,FD分析,FD仕入率,head_office_connected_service_sales_logs.sales_excluded,売上,確認済
+36,-,-,-,-,内部演算,FD仕入率実績,確認済,当月実績,FD仕入率,head_office_connected_service_sales_logs.sales_excluded,売上,確認済
+37,-,-,-,-,inventories,total_cost,確認済,当月実績,棚卸高,infomart_transactions.total_tax_excluded,仕入高,確認済
+38,-,-,-,-,monthly_budgets,food_cost_rate,確認済,予実対比,FD仕入率（予算）,-,-,-
+39,-,-,-,-,内部演算,FD仕入率実績,確認済,予実対比,FD仕入率（実績）,head_office_connected_service_sales_logs.sales_excluded,売上,確認済
+40,-,-,-,-,内部演算,予算-実績,確認済,予実対比,FD仕入率差異,-,-,-
+41,-,-,-,-,仕入先別集計,inventory_items JOIN shop_items.shop_vendor_id,確認済,仕入先分析,仕入先別在庫,infomart_transactions,仕入先別仕入高,確認済
+42,-,-,-,-,data_label_vendors,shop_vendor_id,確認済,仕入先分析,仕入先,infomart_vendors.name,仕入先名,確認済
+43,-,-,-,-,-,-,-,FD分析/当月実績/予実対比,売上,head_office_connected_service_sales_logs,sales_excluded,確認済
+44,-,-,-,-,-,-,-,FD分析/当月実績,客数,head_office_connected_service_sales_logs,customers,確認済
+45,-,-,-,-,-,-,-,FD分析/仕入先分析,仕入高,infomart_transactions,total_tax_excluded,確認済
+46,-,-,-,-,-,-,-,FD分析/仕入先分析,仕入明細,infomart_transactions,item_name/price/num,確認済
